@@ -1,6 +1,9 @@
 # Python-Based Static Timing Analysis (STA) Engine
+![Python](https://img.shields.io/badge/Python-3.7-blue)
+![EDA](https://img.shields.io/badge/EDA-Static%20Timing%20Analysis-green)
+![ASIC](https://img.shields.io/badge/ASIC-Timing-orange)
 
-A Python implementation of a **Static Timing Analysis (STA)** engine developed as part of the EE598/CEN598 VLSI Design Automation coursework at Arizona State University.
+A Python implementation of a graph-based Static Timing Analysis (STA) engine that parses digital circuit netlists and Liberty timing libraries to perform arrival-time analysis, timing slack computation, and critical-path extraction.
 
 This project parses digital circuit netlists and Liberty timing libraries, performs timing analysis using industry-standard Static Timing Analysis concepts, and computes circuit delay, timing slack, and the critical path through the design.
 
@@ -100,7 +103,7 @@ Automatically determines:
 
 The project implements the following algorithms from scratch:
 
-- Graph construction
+- Circuit graph construction
 - Topological traversal (Kahn's Algorithm)
 - Forward timing propagation
 - Backward timing propagation
@@ -149,7 +152,7 @@ No graph-processing libraries are used.
                      │
                      ▼
       Timing Report Generation
-
+```
 
 ---
 
@@ -194,6 +197,15 @@ The STA report includes:
 - Critical Path
 
 ---
+
+## Key Outputs
+
+| Output | Description |
+|---------|-------------|
+| ckt_details.txt | Circuit connectivity, fanin, and fanout information |
+| delay_LUT.txt | Parsed NLDM delay lookup tables |
+| slew_LUT.txt | Parsed NLDM slew lookup tables |
+| ckt_traversal.txt | Circuit delay, timing slack, and critical path report |
 
 ## Project Structure
 
@@ -255,6 +267,18 @@ No external Python packages are required.
 
 ---
 
+## Technologies Used
+
+- Python 3.7
+- Static Timing Analysis (STA)
+- NLDM Liberty Format
+- Digital Circuit Netlists (.bench)
+- Graph-Based Timing Analysis
+- Bilinear LUT Interpolation
+- ASIC Timing Methodology
+
+---
+
 ## Skills Demonstrated
 
 - Python
@@ -271,6 +295,17 @@ No external Python packages are required.
 
 ---
 
+## Key Learning Outcomes
+
+Through this project, I gained practical experience with:
+
+- Static Timing Analysis (STA)
+- Timing propagation algorithms
+- Digital circuit graph traversal
+- Liberty (.lib) timing models
+- Bilinear interpolation
+- ASIC timing methodology
+- Python-based EDA tool development
 ## Future Improvements
 
 Potential extensions include:
