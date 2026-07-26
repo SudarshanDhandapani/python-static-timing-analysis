@@ -27,6 +27,16 @@ The implementation follows the timing analysis methodology used in digital ASIC 
 
 ---
 
+## Software Architecture
+
+The following diagram illustrates the overall architecture of the Static Timing Analysis engine, showing the flow from circuit and Liberty parsing through graph construction, timing propagation, critical-path extraction, and report generation.
+
+<p align="center">
+  <img src="images/sta_project_architecture.png" width="900">
+</p>
+
+---
+
 ## Features
 
 ### Netlist Parsing
@@ -104,7 +114,7 @@ No graph-processing libraries are used.
 
 ## Project Workflow
 
-```
+```text
                .bench Netlist
                      │
                      ▼
@@ -126,7 +136,7 @@ No graph-processing libraries are used.
       Forward Timing Propagation
                      │
                      ▼
-        Circuit Delay Computation
+     Circuit Delay Computation
                      │
                      ▼
      Backward Timing Propagation
@@ -135,8 +145,11 @@ No graph-processing libraries are used.
         Slack Computation
                      │
                      ▼
-       Critical Path Extraction
-```
+     Critical Path Extraction
+                     │
+                     ▼
+      Timing Report Generation
+
 
 ---
 
