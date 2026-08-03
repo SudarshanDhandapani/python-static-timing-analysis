@@ -77,12 +77,16 @@ python-static-timing-analysis/
 ├── README.md
 └── requirements.txt
 ```
+---
 ## Repository Contents
+The project is organized into separate directories for implementation, benchmark circuits, generated outputs, and supporting documentation to simplify reproducibility and code navigation.
 
 - 📁 [`src/`](src/) – Static Timing Analysis implementation
 - 📁 [`examples/`](examples/) – Benchmark circuits and Liberty timing libraries
 - 📁 [`outputs/`](outputs/) – Sample STA outputs
 - 📁 [`images/`](images/) – Project diagrams
+
+---
 
 ## Features
 
@@ -170,6 +174,8 @@ Key implementation challenges addressed include:
 - Forward and backward timing propagation
 - Critical-path extraction
 - Timing report generation
+
+---
 
 ## Project Workflow
 
@@ -266,28 +272,43 @@ Benchmarks evaluated:
 | c7552 | Circuit details, timing report |
 | b15 | Circuit details, timing report |
 
-Example timing report:
+## Example Results
+
+Representative STA outputs are available in the `outputs/` directory.
+
+Benchmarks evaluated:
+
+| Benchmark | Generated Outputs |
+|-----------|-------------------|
+| c17 | Circuit details, delay/slew LUTs, timing report |
+| c7552 | Circuit details, timing report |
+| b15 | Circuit details, timing report |
+
+### Example Timing Report
 
 ```text
-Circuit Delay : 2.14 ns
+Circuit delay: 62.5014 ps
 
-Critical Path
+Gate slacks:
 
-INPUT-a
+INPUT-3:    6.25014 ps
+NAND-11:    6.25014 ps
+NAND-16:    6.25014 ps
+NAND-23:    6.25014 ps
+OUTPUT-23:  6.25014 ps
 
-↓
+Critical path:
 
-NAND2
+INPUT-3 → NAND-11 → NAND-16 → NAND-23 → OUTPUT-23
+```
 
-↓
+The above report was generated automatically by the STA engine after parsing the benchmark circuit and Liberty timing library.
 
-NOR2
+Representative timing reports:
 
-↓
-
-OUTPUT-z
-
-Slack : 0.18 ns
+- [`outputs/ckt_traversal_c17.txt`](outputs/ckt_traversal_c17.txt)
+- [`outputs/ckt_traversal_c7552.txt`](outputs/ckt_traversal_c7552.txt)
+- [`outputs/ckt_traversal_b15.txt`](outputs/ckt_traversal_b15.txt)
 ```
 
 ## Key Outputs
@@ -299,32 +320,6 @@ Slack : 0.18 ns
 | `outputs/slew_LUT.txt` | Slew LUT |
 | `outputs/ckt_traversal_c17.txt` | Timing report |
 
-
-## Running the Project
-
-### Parse Circuit
-
-```bash
-python3 src/main_sta.py --read_ckt examples/c17.bench
-```
-
-### Dump Delay LUT
-
-```bash
-python3 src/main_sta.py --read_nldm examples/sample_NLDM.lib --delays
-```
-
-### Dump Slew LUT
-
-```bash
-python3 src/main_sta.py --read_nldm examples/sample_NLDM.lib --slews
-```
-
-### Run Static Timing Analysis
-
-```bash
-python3 src/main_sta.py --read_ckt examples/c17.bench --read_nldm examples/sample_NLDM.lib
-```
 
 ## Getting Started
 
@@ -343,6 +338,25 @@ python3 --version
 
 No external Python packages are required because the project uses only the Python Standard Library.
 
+---
+
+## Running the Project
+
+```bash
+python3 src/main_sta.py --read_ckt examples/c17.bench
+```
+
+```bash
+python3 src/main_sta.py --read_nldm examples/sample_NLDM.lib --delays
+```
+
+```bash
+python3 src/main_sta.py --read_nldm examples/sample_NLDM.lib --slews
+```
+
+```bash
+python3 src/main_sta.py --read_ckt examples/c17.bench --read_nldm examples/sample_NLDM.lib
+```
 ---
 
 ## Dependencies
@@ -429,6 +443,8 @@ Potential enhancements to the STA engine include:
 | Forward STA | O(V+E) |
 | Backward STA | O(V+E) |
 | Critical Path Extraction | O(V) |
+
+---
 
 ## Acknowledgment
 
