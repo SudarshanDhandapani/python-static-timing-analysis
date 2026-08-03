@@ -40,6 +40,37 @@ The following diagram illustrates the overall architecture of the Static Timing 
 
 ---
 
+## Repository Structure
+
+```text
+python-static-timing-analysis/
+│
+├── src/
+│   └── main_sta.py                 # Static Timing Analysis engine
+│
+├── examples/
+│   ├── c17.bench
+│   ├── c7552.bench
+│   ├── b15.bench
+│   └── sample_NLDM.lib
+│
+├── outputs/
+│   ├── delay_LUT.txt
+│   ├── slew_LUT.txt
+│   ├── ckt_details_c17.txt
+│   ├── ckt_details_c7552.txt
+│   ├── ckt_details_b15.txt
+│   ├── ckt_traversal_c17.txt
+│   ├── ckt_traversal_c7552.txt
+│   └── ckt_traversal_b15.txt
+│
+├── images/
+│   └── sta_project_architecture.png
+│
+├── README.md
+└── requirements.txt
+```
+
 ## Features
 
 ### Netlist Parsing
@@ -198,6 +229,18 @@ The STA report includes:
 
 ---
 
+## Example Results
+
+Representative STA outputs are available in the `outputs/` directory.
+
+Benchmarks evaluated:
+
+| Benchmark | Generated Outputs |
+|-----------|-------------------|
+| c17 | Circuit details, delay/slew LUTs, timing report |
+| c7552 | Circuit details, timing report |
+| b15 | Circuit details, timing report |
+
 ## Key Outputs
 
 | Output | Description |
@@ -250,6 +293,24 @@ python3.7 main_sta.py --read_ckt c17.bench --read_nldm sample_NLDM.lib
 ```
 
 ---
+
+## Quick Start
+
+Clone the repository:
+
+```bash
+git clone https://github.com/SudarshanDhandapani/python-static-timing-analysis.git
+
+cd python-static-timing-analysis
+```
+
+Run STA:
+
+```bash
+python3 src/main_sta.py \
+    --read_ckt examples/c17.bench \
+    --read_nldm examples/sample_NLDM.lib
+```
 
 ## Dependencies
 
