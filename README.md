@@ -5,9 +5,16 @@
 
 A Python implementation of a graph-based Static Timing Analysis (STA) engine that parses digital circuit netlists and Liberty timing libraries to perform arrival-time analysis, timing slack computation, and critical-path extraction.
 
-This project parses digital circuit netlists and Liberty timing libraries, performs timing analysis using industry-standard Static Timing Analysis concepts, and computes circuit delay, timing slack, and the critical path through the design.
-
 ---
+
+## Highlights
+
+- Implemented a graph-based Static Timing Analysis engine in Python
+- Parsed ISCAS85 benchmark circuits and NLDM Liberty timing libraries
+- Built a complete forward/backward timing propagation engine
+- Implemented bilinear interpolation for delay and slew lookup tables
+- Generated timing reports with arrival times, slack, and critical paths
+- Evaluated the implementation on representative benchmark circuits
 
 ## Project Overview
 
@@ -70,6 +77,12 @@ python-static-timing-analysis/
 ├── README.md
 └── requirements.txt
 ```
+## Repository Contents
+
+- 📁 [`src/`](src/) – Static Timing Analysis implementation
+- 📁 [`examples/`](examples/) – Benchmark circuits and Liberty timing libraries
+- 📁 [`outputs/`](outputs/) – Sample STA outputs
+- 📁 [`images/`](images/) – Project diagrams
 
 ## Features
 
@@ -145,6 +158,18 @@ The project implements the following algorithms from scratch:
 No graph-processing libraries are used.
 
 ---
+
+## Engineering Challenges
+
+Key implementation challenges addressed include:
+
+- Parsing ISCAS85 benchmark circuits
+- Parsing Liberty timing libraries
+- Building circuit connectivity graphs
+- Bilinear interpolation of NLDM lookup tables
+- Forward and backward timing propagation
+- Critical-path extraction
+- Timing report generation
 
 ## Project Workflow
 
@@ -241,76 +266,84 @@ Benchmarks evaluated:
 | c7552 | Circuit details, timing report |
 | b15 | Circuit details, timing report |
 
+Example timing report:
+
+```text
+Circuit Delay : 2.14 ns
+
+Critical Path
+
+INPUT-a
+
+↓
+
+NAND2
+
+↓
+
+NOR2
+
+↓
+
+OUTPUT-z
+
+Slack : 0.18 ns
+```
+
 ## Key Outputs
 
 | Output | Description |
 |---------|-------------|
-| ckt_details.txt | Circuit connectivity, fanin, and fanout information |
-| delay_LUT.txt | Parsed NLDM delay lookup tables |
-| slew_LUT.txt | Parsed NLDM slew lookup tables |
-| ckt_traversal.txt | Circuit delay, timing slack, and critical path report |
+| `outputs/ckt_details_c17.txt` | Circuit connectivity |
+| `outputs/delay_LUT.txt` | Delay LUT |
+| `outputs/slew_LUT.txt` | Slew LUT |
+| `outputs/ckt_traversal_c17.txt` | Timing report |
 
-## Project Structure
-
-```
-python-sta-engine
-│
-├── main_sta.py
-├── requirements.txt
-├── README.md
-├── sample_bench/
-├── sample_lib/
-├── outputs/
-└── docs/
-```
-
----
 
 ## Running the Project
 
 ### Parse Circuit
 
 ```bash
-python3.7 main_sta.py --read_ckt c17.bench
+python3 src/main_sta.py --read_ckt examples/c17.bench
 ```
 
 ### Dump Delay LUT
 
 ```bash
-python3.7 main_sta.py --read_nldm sample_NLDM.lib --delays
+python3 src/main_sta.py --read_nldm examples/sample_NLDM.lib --delays
 ```
 
 ### Dump Slew LUT
 
 ```bash
-python3.7 main_sta.py --read_nldm sample_NLDM.lib --slews
+python3 src/main_sta.py --read_nldm examples/sample_NLDM.lib --slews
 ```
 
 ### Run Static Timing Analysis
 
 ```bash
-python3.7 main_sta.py --read_ckt c17.bench --read_nldm sample_NLDM.lib
+python3 src/main_sta.py --read_ckt examples/c17.bench --read_nldm examples/sample_NLDM.lib
 ```
 
----
-
-## Quick Start
+## Getting Started
 
 Clone the repository:
 
 ```bash
 git clone https://github.com/SudarshanDhandapani/python-static-timing-analysis.git
-
 cd python-static-timing-analysis
 ```
 
-Run STA:
+Verify Python installation:
 
 ```bash
-python3 src/main_sta.py \
-    --read_ckt examples/c17.bench \
-    --read_nldm examples/sample_NLDM.lib
+python3 --version
 ```
+
+No external Python packages are required because the project uses only the Python Standard Library.
+
+---
 
 ## Dependencies
 
@@ -367,25 +400,46 @@ Through this project, I gained practical experience with:
 - Bilinear interpolation
 - ASIC timing methodology
 - Python-based EDA tool development
-## Future Improvements
 
-Potential extensions include:
+## Future Extensions
+
+Potential enhancements to the STA engine include:
 
 - Sequential circuit timing analysis
-- Multi-corner multi-mode (MCMM) support
-- Setup/Hold timing checks
-- Clock tree modeling
-- Incremental STA
+- Multi-Corner Multi-Mode (MCMM) timing analysis
+- Setup and Hold timing analysis
+- Clock Tree Analysis (CTA)
+- On-Chip Variation (OCV) analysis
+- Advanced On-Chip Variation (AOCV) analysis
+- Crosstalk-aware timing analysis
+- Incremental Static Timing Analysis (Incremental STA)
+- Support for larger Liberty timing libraries
 - Parallel timing analysis
-- GUI-based timing visualization
-- Support for larger Liberty formats
+- Graphical timing-path visualization
+- Timing report visualization dashboard
 
 ---
+
+## Computational Complexity
+
+| Operation | Complexity |
+|-----------|------------|
+| Graph Construction | O(V+E) |
+| Topological Traversal | O(V+E) |
+| Forward STA | O(V+E) |
+| Backward STA | O(V+E) |
+| Critical Path Extraction | O(V) |
 
 ## Acknowledgment
 
 This project was developed as part of the **EE598/CEN598 VLSI Design Automation** coursework at **Arizona State University**.
 
 The implementation was written in Python following the project specification provided in the course while implementing the parsing, graph traversal, timing analysis, interpolation, and reporting logic in code.
+
+## References
+
+- Synopsys Liberty Format Specification
+- ISCAS85 Benchmark Circuits
+- Static Timing Analysis methodology
 
 
