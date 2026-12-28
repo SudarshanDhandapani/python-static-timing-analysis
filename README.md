@@ -1,5 +1,6 @@
 # Python-Based Static Timing Analysis (STA) Engine
-![Python](https://img.shields.io/badge/Python-3.7-blue)
+![Tests](https://github.com/SudarshanDhandapani/python-static-timing-analysis/actions/workflows/tests.yml/badge.svg)
+![Python](https://img.shields.io/badge/Python-3.7+-blue)
 ![EDA](https://img.shields.io/badge/EDA-Static%20Timing%20Analysis-green)
 ![ASIC](https://img.shields.io/badge/ASIC-Timing-orange)
 
@@ -32,8 +33,6 @@ The implementation supports:
 - Bilinear interpolation for NLDM lookup tables
 - Load capacitance computation
 - Timing report generation
-
-The implementation follows the timing analysis methodology used in digital ASIC implementation flows.
 
 ---
 
@@ -83,75 +82,6 @@ python-static-timing-analysis/
 └── requirements.txt
 ```
 ---
-## Repository Contents
-The project is organized into separate directories for implementation, benchmark circuits, generated outputs, and supporting documentation to simplify reproducibility and code navigation.
-
-- 📁 [`src/`](src/) – Static Timing Analysis implementation
-- 📁 [`examples/`](examples/) – Benchmark circuits and Liberty timing libraries
-- 📁 [`outputs/`](outputs/) – Sample STA outputs
-- 📁 [`images/`](images/) – Project diagrams
-
----
-
-## Features
-
-### Netlist Parsing
-
-- Parses combinational circuits in `.bench` format
-- Identifies:
-  - Primary Inputs
-  - Primary Outputs
-  - Gate Types
-  - Fanin/Fanout Relationships
-- Generates complete circuit connectivity information
-
----
-
-### Liberty (.lib) Parsing
-
-Supports parsing simplified NLDM Liberty files including:
-
-- Cell definitions
-- Input capacitance
-- Delay lookup tables
-- Output slew lookup tables
-- Timing indices
-- Load capacitance indices
-
----
-
-### Static Timing Analysis
-
-The STA engine performs:
-
-### Forward Timing Analysis
-
-- Arrival time propagation
-- Output slew propagation
-- Gate delay calculation
-- Critical delay computation
-
----
-
-### Backward Timing Analysis
-
-- Required arrival time propagation
-- Timing slack calculation
-- Gate slack computation
-
----
-
-### Critical Path Analysis
-
-Automatically determines:
-
-- Circuit delay
-- Worst timing path
-- Node-by-node critical path traversal
-- Minimum slack path
-
----
-
 ## Algorithms Implemented
 
 The project implements the following algorithms from scratch:
@@ -165,79 +95,6 @@ The project implements the following algorithms from scratch:
 - Critical path extraction
 
 No graph-processing libraries are used.
-
----
-
-## Engineering Challenges
-
-Key implementation challenges addressed include:
-
-- Parsing ISCAS85 benchmark circuits
-- Parsing Liberty timing libraries
-- Building circuit connectivity graphs
-- Bilinear interpolation of NLDM lookup tables
-- Forward and backward timing propagation
-- Critical-path extraction
-- Timing report generation
-
----
-
-## Project Workflow
-
-```text
-               .bench Netlist
-                     │
-                     ▼
-            Netlist Parser
-                     │
-                     ▼
-          Circuit Connectivity
-                     │
-                     │
-.lib Liberty ─────► Liberty Parser
-                     │
-                     ▼
-            NLDM Timing Models
-                     │
-                     ▼
-      Load Capacitance Calculation
-                     │
-                     ▼
-      Forward Timing Propagation
-                     │
-                     ▼
-     Circuit Delay Computation
-                     │
-                     ▼
-     Backward Timing Propagation
-                     │
-                     ▼
-        Slack Computation
-                     │
-                     ▼
-     Critical Path Extraction
-                     │
-                     ▼
-      Timing Report Generation
-```
-
----
-
-## Technical Concepts Demonstrated
-
-- Static Timing Analysis (STA)
-- Timing Closure Fundamentals
-- Arrival Time Analysis
-- Required Arrival Time
-- Timing Slack
-- Critical Path Analysis
-- NLDM Timing Models
-- Liberty File Parsing
-- Bilinear Interpolation
-- Graph Algorithms
-- Topological Sorting
-- ASIC Timing Methodology
-- Digital Backend Fundamentals
 
 ---
 
@@ -300,16 +157,6 @@ Representative timing reports:
 - [`outputs/ckt_traversal_c17.txt`](outputs/ckt_traversal_c17.txt)
 - [`outputs/ckt_traversal_c7552.txt`](outputs/ckt_traversal_c7552.txt)
 - [`outputs/ckt_traversal_b15.txt`](outputs/ckt_traversal_b15.txt)
-
-## Key Outputs
-
-| Output | Description |
-|---------|-------------|
-| `outputs/ckt_details_c17.txt` | Circuit connectivity |
-| `outputs/delay_LUT.txt` | Delay LUT |
-| `outputs/slew_LUT.txt` | Slew LUT |
-| `outputs/ckt_traversal_c17.txt` | Timing report |
-
 
 ## Getting Started
 
@@ -380,84 +227,19 @@ On a generated 100,000-gate NAND netlist with the synthetic library, a full run 
 
 - Combinational circuits only (no flip-flops or clock constraints)
 - No separate rise and fall timing arcs
+- Netlists with undriven or doubly driven nets are rejected
 - Lookups outside a table are clamped to its edge, not extrapolated
 - Gates with more than two inputs scale the 2-input delay and slew by n/2
 - The Liberty parser reads a simplified format, not full foundry libraries
 
 ---
 
-## Dependencies
-
-This project uses only the Python Standard Library.
-
-- argparse
-- pathlib
-- math
-- random
-- re
-- collections
-- typing
-
-No external Python packages are required.
-
----
-
-## Technologies Used
-
-- Python 3.7
-- Static Timing Analysis (STA)
-- NLDM Liberty Format
-- Digital Circuit Netlists (.bench)
-- Graph-Based Timing Analysis
-- Bilinear LUT Interpolation
-- ASIC Timing Methodology
-
----
-
-## Skills Demonstrated
-
-- Python
-- Static Timing Analysis
-- ASIC Physical Design Fundamentals
-- Timing Analysis
-- Graph Algorithms
-- Liberty Parsing
-- EDA Algorithm Development
-- Digital Design
-- Data Structures
-- Backend Design Flow
-- Timing Report Generation
-
----
-
-## Key Learning Outcomes
-
-Through this project, I gained practical experience with:
-
-- Static Timing Analysis (STA)
-- Timing propagation algorithms
-- Digital circuit graph traversal
-- Liberty (.lib) timing models
-- Bilinear interpolation
-- ASIC timing methodology
-- Python-based EDA tool development
-
 ## Future Extensions
 
-Potential enhancements to the STA engine include:
-
-- Sequential circuit timing analysis
-- Multi-Corner Multi-Mode (MCMM) timing analysis
-- Setup and Hold timing analysis
-- Clock Tree Analysis (CTA)
-- On-Chip Variation (OCV) analysis
-- Advanced On-Chip Variation (AOCV) analysis
-- Crosstalk-aware timing analysis
-- Incremental Static Timing Analysis (Incremental STA)
-- Support for larger Liberty timing libraries
-- Parallel timing analysis
-- Graphical timing-path visualization
-- Timing report visualization dashboard
+- Sequential circuits with setup and hold checks
+- Separate rise and fall arcs
+- Multi-corner analysis
+- Full foundry Liberty support
 
 ---
 
@@ -469,7 +251,7 @@ Potential enhancements to the STA engine include:
 | Topological Traversal | O(V+E) |
 | Forward STA | O(V+E) |
 | Backward STA | O(V+E) |
-| Critical Path Extraction | O(V) |
+| Critical Path Extraction | O(V+E) |
 
 ---
 

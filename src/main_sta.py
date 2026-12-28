@@ -584,7 +584,16 @@ def build_graph(
     """
     gate_by_net: Dict[str, GateNode] = {}
     for g in gates:
+        if g.out_net in gate_by_net or g.out_net in primary_inputs:
+            raise ValueError(f"Net '{g.out_net}' has more than one driver.")
         gate_by_net[g.out_net] = g
+
+    # every net that is read must be driven by a primary input or a gate
+    driven = set(primary_inputs) | set(gate_by_net)
+    used = [n for g in gates for n in g.input_nets] + list(primary_outputs)
+    undriven = sorted(set(used) - driven)
+    if undriven:
+        raise ValueError(f"Undriven net(s) in netlist: {', '.join(undriven[:5])}")
 
     adj: Dict[str, List[GateNode]] = {}
     indeg: Dict[str, int] = {g.out_net: 0 for g in gates}

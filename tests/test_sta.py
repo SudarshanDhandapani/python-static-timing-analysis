@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -52,6 +53,21 @@ class TestExampleCircuit(unittest.TestCase):
     def test_slack_and_critical_path(self):
         self.assertAlmostEqual(self.slack_po["y"], 0.1 * self.delay)
         self.assertEqual(self.path, ["INPUT-a", "NAND-n1", "NOR-y", "OUTPUT-y"])
+
+
+class TestBadNetlist(unittest.TestCase):
+    def check(self, text, message):
+        with tempfile.TemporaryDirectory() as d:
+            bench = Path(d) / "bad.bench"
+            bench.write_text(text)
+            with self.assertRaisesRegex(ValueError, message):
+                run(bench, ROOT / "examples" / "example.lib")
+
+    def test_undriven_net(self):
+        self.check("INPUT(a)\nOUTPUT(y)\ny = NAND(a, typo)\n", "Undriven")
+
+    def test_two_drivers(self):
+        self.check("INPUT(a)\nOUTPUT(y)\ny = NOT(a)\ny = NOT(a)\n", "more than one driver")
 
 
 if __name__ == "__main__":
