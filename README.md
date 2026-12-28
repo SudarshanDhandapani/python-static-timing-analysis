@@ -13,7 +13,7 @@ A Python implementation of a graph-based Static Timing Analysis (STA) engine tha
 - Parsed ISCAS85 benchmark circuits and NLDM Liberty timing libraries
 - Built a complete forward/backward timing propagation engine
 - Implemented bilinear interpolation for delay and slew lookup tables
-- Generated timing reports with arrival times, slack, and critical paths
+- Generated timing reports with circuit delay, slack, and critical paths
 - Evaluated the implementation on representative benchmark circuits
 
 ## Project Overview
@@ -56,6 +56,8 @@ python-static-timing-analysis/
 │   └── main_sta.py                 # Static Timing Analysis engine
 │
 ├── examples/
+│   ├── example.bench
+│   ├── example.lib
 │   ├── c17.bench
 │   ├── c7552.bench
 │   ├── b15.bench
@@ -70,6 +72,9 @@ python-static-timing-analysis/
 │   ├── ckt_traversal_c17.txt
 │   ├── ckt_traversal_c7552.txt
 │   └── ckt_traversal_b15.txt
+│
+├── tests/
+│   └── test_sta.py
 │
 ├── images/
 │   └── sta_project_architecture.png
@@ -250,27 +255,13 @@ The tool generates:
 
 - `ckt_traversal.txt`
 
-The STA report includes:
+The STA report (`ckt_traversal.txt`) includes:
 
-- Circuit Delay
-- Arrival Times
-- Required Arrival Times
-- Timing Slack
-- Critical Path
+- Circuit delay
+- Slack at each input, output, and gate
+- Critical path
 
 ---
-
-## Example Results
-
-Representative STA outputs are available in the `outputs/` directory.
-
-Benchmarks evaluated:
-
-| Benchmark | Generated Outputs |
-|-----------|-------------------|
-| c17 | Circuit details, delay/slew LUTs, timing report |
-| c7552 | Circuit details, timing report |
-| b15 | Circuit details, timing report |
 
 ## Example Results
 
@@ -309,7 +300,6 @@ Representative timing reports:
 - [`outputs/ckt_traversal_c17.txt`](outputs/ckt_traversal_c17.txt)
 - [`outputs/ckt_traversal_c7552.txt`](outputs/ckt_traversal_c7552.txt)
 - [`outputs/ckt_traversal_b15.txt`](outputs/ckt_traversal_b15.txt)
-```
 
 ## Key Outputs
 
@@ -342,6 +332,17 @@ No external Python packages are required because the project uses only the Pytho
 
 ## Running the Project
 
+Output files are written to `src/`, next to the script.
+
+Quick start with the small synthetic example (values are illustrative only):
+
+```bash
+python3 src/main_sta.py --read_ckt examples/example.bench --read_nldm examples/example.lib
+cat src/ckt_traversal.txt
+```
+
+Other commands:
+
 ```bash
 python3 src/main_sta.py --read_ckt examples/c17.bench
 ```
@@ -357,6 +358,32 @@ python3 src/main_sta.py --read_nldm examples/sample_NLDM.lib --slews
 ```bash
 python3 src/main_sta.py --read_ckt examples/c17.bench --read_nldm examples/sample_NLDM.lib
 ```
+---
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests
+```
+
+The tests use the synthetic library, with expected delays worked out by hand.
+
+---
+
+## Performance
+
+On a generated 100,000-gate NAND netlist with the synthetic library, a full run took about 2 s on a 2-core Linux machine.
+
+---
+
+## Limitations
+
+- Combinational circuits only (no flip-flops or clock constraints)
+- No separate rise and fall timing arcs
+- Lookups outside a table are clamped to its edge, not extrapolated
+- Gates with more than two inputs scale the 2-input delay and slew by n/2
+- The Liberty parser reads a simplified format, not full foundry libraries
+
 ---
 
 ## Dependencies

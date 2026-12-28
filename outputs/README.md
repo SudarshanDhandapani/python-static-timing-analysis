@@ -38,12 +38,12 @@ These outputs demonstrate the complete Static Timing Analysis (STA) flow includi
 
 ## Reproducing the Outputs
 
-The output files can be regenerated using the following commands:
+Run these from the repository root. Each run writes `src/ckt_traversal.txt`, replacing the previous one:
 
 ```bash
-python3 main_sta.py --read_ckt c17.bench --read_nldm sample_NLDM.lib
+python3 src/main_sta.py --read_ckt examples/c17.bench --read_nldm examples/sample_NLDM.lib
 
-python3 main_sta.py --read_ckt c7552.bench --read_nldm sample_NLDM.lib
+python3 src/main_sta.py --read_ckt examples/c7552.bench --read_nldm examples/sample_NLDM.lib
 
-python3 main_sta.py --read_ckt b15.bench --read_nldm sample_NLDM.lib
+python3 src/main_sta.py --read_ckt examples/b15.bench --read_nldm examples/sample_NLDM.lib
 ```

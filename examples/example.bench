@@ -1,0 +1,8 @@
+# Small hand-written example circuit
+INPUT(a)
+INPUT(b)
+INPUT(c)
+OUTPUT(y)
+n1 = NAND(a, b)
+n2 = NOT(c)
+y = NOR(n1, n2)
